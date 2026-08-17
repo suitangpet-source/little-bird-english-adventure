@@ -1,0 +1,1868 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小鸟英语冒险 第一季</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --paper: #fffdf8;
+      --soft: #f7f2e8;
+      --line: #161616;
+      --muted: #666666;
+      --red: #e22b22;
+      --blue: #2368d8;
+      --orange: #f06b13;
+      --green: #31895b;
+      --shadow: 0 14px 32px rgba(0, 0, 0, .08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        linear-gradient(0deg, rgba(0, 0, 0, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, .025) 1px, transparent 1px),
+        #fffdf8;
+      background-size: 28px 28px;
+      font-family: "Comic Sans MS", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    }
+
+    main {
+      width: min(1540px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 24px 0 34px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(30px, 4.4vw, 56px);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    header p {
+      max-width: 860px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .stamp {
+      transform: rotate(2deg);
+      border: 3px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: #fff;
+      color: var(--red);
+      font-size: 20px;
+      font-weight: 900;
+      box-shadow: 5px 5px 0 #f1d6c7;
+      white-space: nowrap;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr) 300px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .layout > *,
+    .content > *,
+    .lesson > *,
+    .panel {
+      min-width: 0;
+    }
+
+    .panel {
+      background: rgba(255, 253, 248, .94);
+      border: 3px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .map h2,
+    .lesson h2,
+    .cards h2,
+    .play h2,
+    .insights h2 {
+      margin: 0 0 12px;
+      font-size: 23px;
+      line-height: 1.2;
+    }
+
+    .level-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .level-btn {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+      text-align: left;
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      padding: 9px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, .08);
+    }
+
+    .level-btn.is-active {
+      background: #fef3d8;
+      outline: 4px solid rgba(226, 43, 34, .18);
+    }
+
+    .level-no {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--line);
+      border-radius: 50%;
+      color: #fff;
+      background: var(--orange);
+      font-weight: 900;
+    }
+
+    .level-btn strong,
+    .level-btn span {
+      display: block;
+    }
+
+    .level-btn strong {
+      font-size: 15px;
+      line-height: 1.25;
+    }
+
+    .level-btn span {
+      color: var(--blue);
+      font-size: 13px;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .content {
+      display: grid;
+      gap: 16px;
+    }
+
+    .lesson {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .speech {
+      position: relative;
+      display: grid;
+      gap: 8px;
+      min-height: 124px;
+      border: 3px solid var(--line);
+      border-radius: 48px;
+      padding: 20px 24px;
+      background: #fff;
+    }
+
+    .speech::after {
+      content: "";
+      position: absolute;
+      left: 52px;
+      bottom: -24px;
+      width: 42px;
+      height: 34px;
+      background: #fff;
+      border-left: 3px solid var(--line);
+      border-bottom: 3px solid var(--line);
+      transform: skewX(-24deg) rotate(-12deg);
+    }
+
+    .speech .zh-line {
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 900;
+      overflow-wrap: anywhere;
+    }
+
+    .speech .en-line {
+      font-size: clamp(20px, 2.8vw, 30px);
+      font-weight: 900;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    [data-speak] {
+      cursor: pointer;
+    }
+
+    [data-speak]:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 5px;
+    }
+
+    .scene-card {
+      min-height: 210px;
+      position: relative;
+      overflow: hidden;
+      border: 3px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .scene-card svg {
+      width: 100%;
+      height: 100%;
+      min-height: 210px;
+      display: block;
+    }
+
+    .annot {
+      font-weight: 900;
+    }
+
+    .annot.red {
+      color: var(--red);
+    }
+
+    .annot.blue {
+      color: var(--blue);
+    }
+
+    .annot.orange {
+      color: var(--orange);
+    }
+
+    .cards {
+      display: grid;
+      gap: 13px;
+    }
+
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(var(--slots), minmax(112px, 1fr));
+      gap: 10px;
+    }
+
+    .slot {
+      min-height: 126px;
+      display: grid;
+      grid-template-rows: auto 1fr 1fr;
+      gap: 8px;
+      border: 2px dashed #222;
+      border-radius: 8px;
+      padding: 9px;
+      background: #fff;
+    }
+
+    .slot-label {
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .drop {
+      min-height: 42px;
+      display: grid;
+      place-items: center;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      background: #fffdfa;
+    }
+
+    .drop.is-over {
+      outline: 4px solid rgba(35, 104, 216, .22);
+    }
+
+    .bank {
+      display: grid;
+      gap: 8px;
+    }
+
+    .bank-title {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 900;
+    }
+
+    .card-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+      gap: 9px;
+    }
+
+    .word {
+      min-height: 43px;
+      border: 3px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 9px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 900;
+      cursor: grab;
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, .09);
+      user-select: none;
+      touch-action: none;
+    }
+
+    .word.zh {
+      color: var(--red);
+      font-size: 20px;
+    }
+
+    .word.en {
+      color: var(--blue);
+      font-size: 17px;
+    }
+
+    .word.is-selected {
+      outline: 4px solid rgba(240, 107, 19, .26);
+    }
+
+    .status {
+      min-height: 48px;
+      display: grid;
+      align-content: center;
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fff7df;
+      color: #5d3b02;
+      font-weight: 900;
+      line-height: 1.45;
+    }
+
+    .status.good {
+      background: #e9f7ee;
+      color: #1e6d43;
+    }
+
+    .actions,
+    .game-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .action {
+      min-height: 42px;
+      border: 3px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 14px;
+      color: var(--ink);
+      background: #fff;
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, .1);
+    }
+
+    .action.primary {
+      color: #fff;
+      background: var(--green);
+    }
+
+    .action:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .play {
+      display: grid;
+      gap: 12px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric {
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      padding: 9px;
+      background: #fff;
+      text-align: center;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 25px;
+      line-height: 1.1;
+    }
+
+    .arena {
+      position: relative;
+      min-height: 370px;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border: 3px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: rgba(255, 253, 248, .86);
+      text-align: center;
+    }
+
+    .overlay[hidden] {
+      display: none;
+    }
+
+    .overlay-inner {
+      width: min(420px, 100%);
+      border: 3px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .overlay-inner strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--red);
+      font-size: 26px;
+    }
+
+    .overlay-inner p {
+      margin: 0;
+      color: var(--muted);
+      font-weight: 900;
+      line-height: 1.55;
+    }
+
+    .touch-pad {
+      display: none;
+      grid-template-columns: repeat(3, 54px);
+      grid-template-rows: repeat(2, 48px);
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .touch-pad button {
+      border: 3px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .touch-pad button:nth-child(1) {
+      grid-column: 2;
+    }
+
+    .touch-pad button:nth-child(2) {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .touch-pad button:nth-child(3) {
+      grid-column: 2;
+      grid-row: 2;
+    }
+
+    .touch-pad button:nth-child(4) {
+      grid-column: 3;
+      grid-row: 2;
+    }
+
+    .hint {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.55;
+    }
+
+    .insights {
+      position: sticky;
+      top: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .insight-intro {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.55;
+    }
+
+    .insight-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .insight-card {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      background: #fff;
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, .08);
+    }
+
+    .insight-card.is-focus {
+      background: #fff7df;
+      outline: 4px solid rgba(240, 107, 19, .24);
+    }
+
+    .insight-figure {
+      display: grid;
+      justify-items: center;
+      gap: 5px;
+    }
+
+    .insight-person {
+      position: relative;
+      width: 44px;
+      height: 58px;
+      margin-top: 3px;
+    }
+
+    .insight-person::before,
+    .insight-person::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 3px solid var(--line);
+      background: var(--person-fill, #fff);
+    }
+
+    .insight-person::before {
+      top: 0;
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+    }
+
+    .insight-person::after {
+      top: 32px;
+      width: 24px;
+      height: 20px;
+      border-radius: 12px 12px 8px 8px;
+      border-top-width: 0;
+    }
+
+    .insight-person span {
+      position: absolute;
+      left: 9px;
+      top: 13px;
+      z-index: 1;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--line);
+      box-shadow: 16px 0 0 var(--line);
+    }
+
+    .insight-person span::before,
+    .insight-person span::after {
+      content: "";
+      position: absolute;
+      top: 26px;
+      width: 19px;
+      height: 3px;
+      border-radius: 3px;
+      background: var(--line);
+    }
+
+    .insight-person span::before {
+      left: -7px;
+      transform: rotate(24deg);
+    }
+
+    .insight-person span::after {
+      left: 12px;
+      transform: rotate(-24deg);
+    }
+
+    .insight-card[data-tone="control"] .insight-person {
+      --person-fill: #f06b13;
+    }
+
+    .insight-card[data-tone="priority"] .insight-person {
+      --person-fill: #d99bff;
+    }
+
+    .insight-card[data-tone="company"] .insight-person {
+      --person-fill: #49b86f;
+    }
+
+    .insight-word {
+      display: inline-block;
+      margin-bottom: 4px;
+      color: var(--blue);
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .insight-tag {
+      display: block;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1.15;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .insight-card strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .insight-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 1180px) {
+      .layout,
+      .lesson {
+        grid-template-columns: 1fr;
+      }
+
+      .insights {
+        position: static;
+      }
+
+      .level-list {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      main {
+        width: calc(100% - 18px);
+        padding-top: 16px;
+      }
+
+      header,
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .stamp {
+        justify-self: start;
+      }
+
+      .slots {
+        grid-template-columns: 1fr;
+      }
+
+      .lesson {
+        overflow: hidden;
+      }
+
+      .speech {
+        border-radius: 28px;
+        padding: 18px;
+      }
+
+      .scene-card {
+        width: 100%;
+      }
+
+      .arena {
+        min-height: 300px;
+        aspect-ratio: 4 / 3;
+      }
+
+      .touch-pad {
+        display: grid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>小鸟英语冒险 第一季</h1>
+        <p>小红和小蓝以为小虫是食物，后来发现它只是被误会的朋友。每关先完成中文和英文卡片配对，再进入 60 秒手绘小游戏。</p>
+      </div>
+      <div class="stamp">Bird Mom's Class</div>
+    </header>
+
+    <div class="layout">
+      <aside class="panel map">
+        <h2>树枝关卡</h2>
+        <div class="level-list" id="levelList"></div>
+      </aside>
+
+      <section class="content">
+        <section class="panel lesson">
+          <div>
+            <h2 id="lessonTitle"></h2>
+            <div class="speech">
+              <div class="zh-line" id="zhLine"></div>
+              <div class="en-line" id="enLine"></div>
+            </div>
+          </div>
+          <div class="scene-card" aria-label="小鸟手绘故事场景">
+            <svg viewBox="0 0 420 260" role="img">
+              <path d="M14 223 C80 213, 121 228, 180 220 S310 212, 404 224" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="8 12" stroke-linecap="round"/>
+              <g transform="translate(43 55)">
+                <ellipse cx="74" cy="88" rx="55" ry="70" fill="#fff" stroke="#111" stroke-width="5"/>
+                <path d="M38 105 C14 118, 12 147, 41 151" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+                <path d="M105 103 C135 110, 150 94, 159 75 C138 83, 124 80, 109 66" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M54 24 C39 8, 64 4, 72 22 C70 4, 99 6, 91 27" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="89" cy="75" r="7" fill="#111"/>
+                <path d="M112 82 L145 96 L112 110 Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M59 156 L47 204 M86 156 L92 204" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+                <path d="M29 205 C49 195, 57 204, 42 213 M72 205 C92 194, 105 203, 87 214" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(194 125)">
+                <ellipse cx="37" cy="45" rx="35" ry="41" fill="#fff" stroke="#111" stroke-width="4"/>
+                <path d="M23 4 C8 -8, 33 -10, 36 7 C39 -8, 59 -3, 48 11" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="25" cy="38" r="5" fill="#111"/>
+                <circle cx="49" cy="38" r="5" fill="#111"/>
+                <path d="M37 45 L51 55 L37 63 L25 55 Z" fill="#fff" stroke="#111" stroke-width="3"/>
+                <path d="M9 54 C-10 43, -7 20, 15 25" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+                <path d="M26 84 L22 105 M49 84 L54 105" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(292 145)">
+                <ellipse cx="34" cy="35" rx="31" ry="38" fill="#fff" stroke="#111" stroke-width="4"/>
+                <circle cx="24" cy="32" r="5" fill="#111"/>
+                <circle cx="46" cy="32" r="5" fill="#111"/>
+                <path d="M34 38 L45 45 L34 51 L24 45 Z" fill="#fff" stroke="#111" stroke-width="3"/>
+                <path d="M23 73 L19 93 M46 73 L51 93" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <g transform="translate(352 197)">
+                <path d="M3 21 C20 -6, 42 -3, 48 20 C59 8, 77 12, 84 30" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="22" cy="12" r="4" fill="#111"/>
+                <circle cx="37" cy="11" r="4" fill="#111"/>
+                <path d="M13 27 C22 35, 39 35, 50 25" fill="none" stroke="#111" stroke-width="3"/>
+              </g>
+              <text x="26" y="42" fill="#e22b22" font-size="22" font-weight="900">鸟妈妈</text>
+              <text x="26" y="68" fill="#e22b22" font-size="18" font-weight="900">Bird Mom</text>
+              <text x="213" y="119" fill="#e22b22" font-size="19" font-weight="900">小红</text>
+              <text x="213" y="141" fill="#e22b22" font-size="16" font-weight="900">Xiaohong</text>
+              <text x="313" y="119" fill="#2368d8" font-size="19" font-weight="900">小蓝</text>
+              <text x="313" y="141" fill="#2368d8" font-size="16" font-weight="900">Xiaolan</text>
+              <text x="344" y="185" fill="#f06b13" font-size="18" font-weight="900">小虫</text>
+              <text x="344" y="207" fill="#f06b13" font-size="16" font-weight="900">Worm</text>
+            </svg>
+          </div>
+        </section>
+
+        <section class="panel cards">
+          <h2>1. 卡片组句</h2>
+          <div class="slots" id="slots"></div>
+          <div class="bank">
+            <p class="bank-title">中文卡片</p>
+            <div class="card-row" id="zhBank"></div>
+          </div>
+          <div class="bank">
+            <p class="bank-title">英文卡片</p>
+            <div class="card-row" id="enBank"></div>
+          </div>
+          <div class="status" id="status" aria-live="polite"></div>
+          <div class="actions">
+            <button class="action" id="resetCards" type="button">重排卡片</button>
+            <button class="action primary" id="startGame" type="button" disabled>开始小游戏</button>
+          </div>
+        </section>
+
+        <section class="panel play">
+          <h2>2. 60 秒小游戏</h2>
+          <div class="metrics">
+            <div class="metric"><span>剩余时间</span><strong id="timeLeft">60</strong></div>
+            <div class="metric"><span>得分</span><strong id="score">0</strong></div>
+            <div class="metric"><span>状态</span><strong id="gameState">未开始</strong></div>
+          </div>
+          <div class="arena" id="arena">
+            <canvas id="canvas" width="960" height="540" aria-label="小鸟英语冒险游戏画面"></canvas>
+            <div class="overlay" id="overlay">
+              <div class="overlay-inner">
+                <strong id="overlayTitle">先完成卡片</strong>
+                <p id="overlayText">把中文句子和英文句子一一配对，全部正确后再开始。</p>
+              </div>
+            </div>
+          </div>
+          <div class="touch-pad" aria-label="触屏方向按钮">
+            <button type="button" data-dir="up" aria-label="向上">↑</button>
+            <button type="button" data-dir="left" aria-label="向左">←</button>
+            <button type="button" data-dir="down" aria-label="向下">↓</button>
+            <button type="button" data-dir="right" aria-label="向右">→</button>
+          </div>
+          <p class="hint">电脑用方向键移动；手机和平板可用方向按钮。每局最多 60 秒，完成目标会自动通关。</p>
+        </section>
+      </section>
+
+      <aside class="panel insights" aria-label="单词倾向性解析">
+        <div>
+          <h2>单词倾向性解析</h2>
+          <p class="insight-intro">把单词看成不同“小人”的倾向，先抓住它想把你带到哪里。</p>
+        </div>
+        <div class="insight-list" id="insightList"></div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const levels = [
+      {
+        title: "那里有一条小虫",
+        pattern: "There is",
+        zh: ["那里", "有", "一条小虫"],
+        en: ["There", "is", "a worm over there"],
+        lineZh: "那里有一条小虫。",
+        lineEn: "There is a worm over there.",
+        mode: "reach",
+        insightKey: "there",
+        actor: "小红",
+        target: "小虫",
+        goal: 1,
+        help: "飞到小虫旁边，先观察它是不是朋友。"
+      },
+      {
+        title: "谁敢去？",
+        pattern: "Who dares...?",
+        zh: ["谁", "敢", "去？"],
+        en: ["Who", "dares", "to go?"],
+        lineZh: "谁敢去？",
+        lineEn: "Who dares to go?",
+        mode: "choose",
+        insightKey: "dare",
+        actor: "小红",
+        target: "我来",
+        goal: 1,
+        help: "控制小红飞到“I will!”气泡，回答鸟妈妈。"
+      },
+      {
+        title: "勇敢点，去吧",
+        pattern: "祈使句",
+        zh: ["勇敢点", "去", "吧！"],
+        en: ["Be brave", "go", "please!"],
+        lineZh: "勇敢点，去吧！",
+        lineEn: "Be brave, go!",
+        mode: "rings",
+        actor: "小红",
+        target: "勇气羽毛",
+        goal: 6,
+        help: "穿过勇气圆环，收集 6 根羽毛。"
+      },
+      {
+        title: "猫的宠物",
+        pattern: "所有格",
+        zh: ["小虫", "是", "猫的宠物"],
+        en: ["The worm", "is", "Cat's pet"],
+        lineZh: "小虫是猫的宠物。",
+        lineEn: "The worm is Cat's pet.",
+        mode: "stealth",
+        actor: "小红",
+        target: "小虫",
+        goal: 1,
+        help: "靠近小虫，但不要进入猫的红色视线。"
+      },
+      {
+        title: "小蓝在哪里？",
+        pattern: "Where is...?",
+        zh: ["小蓝", "在", "哪里？"],
+        en: ["Where", "is", "Xiaolan?"],
+        lineZh: "小蓝在哪里？",
+        lineEn: "Where is Xiaolan?",
+        mode: "search",
+        actor: "小红",
+        target: "小蓝",
+        goal: 1,
+        help: "在草丛和石头后面找到有点害怕的小蓝。"
+      },
+      {
+        title: "我会飞",
+        pattern: "can",
+        zh: ["我", "会", "飞"],
+        en: ["I", "can", "fly"],
+        lineZh: "我会飞。",
+        lineEn: "I can fly.",
+        mode: "fly",
+        actor: "小蓝",
+        target: "蓝色圆环",
+        goal: 7,
+        help: "帮助小蓝飞过 7 个蓝色圆环。"
+      },
+      {
+        title: "不要靠近猫",
+        pattern: "Don't...",
+        zh: ["不要", "靠近", "猫"],
+        en: ["Don't", "go near", "the cat"],
+        lineZh: "不要靠近猫。",
+        lineEn: "Don't go near the cat.",
+        mode: "avoid",
+        actor: "小红",
+        target: "安全树枝",
+        goal: 1,
+        help: "绕开猫和红色危险区，飞到安全树枝。"
+      },
+      {
+        title: "我们是朋友",
+        pattern: "We are...",
+        zh: ["我们", "是", "朋友"],
+        en: ["We", "are", "friends"],
+        lineZh: "我们是朋友。",
+        lineEn: "We are friends.",
+        mode: "friend",
+        insightKey: "friend",
+        actor: "小红",
+        target: "小虫朋友",
+        goal: 4,
+        help: "收集 3 颗爱心，再把它们送给小虫。"
+      }
+    ];
+
+    const insights = [
+      {
+        key: "there",
+        word: "There be",
+        tag: "掌控感小人",
+        tone: "control",
+        headline: "那里有某人某物",
+        detail: "先发现“那里有”，就能靠近它，获得物质，也可能获得精神交流。"
+      },
+      {
+        key: "dare",
+        word: "dare",
+        tag: "优先感小人",
+        tone: "priority",
+        headline: "谁排在荣誉维度第一",
+        detail: "它在问谁先站出来、谁最敢做；在这个排序里，第一名会被看见。"
+      },
+      {
+        key: "friend",
+        word: "friend",
+        tag: "陪伴感小人",
+        tone: "company",
+        headline: "互相陪伴帮助",
+        detail: "朋友不是被占有的东西，而是一起陪伴、一起帮忙，关系会来回流动。"
+      }
+    ];
+
+    const levelList = document.getElementById("levelList");
+    const insightList = document.getElementById("insightList");
+    const lessonTitle = document.getElementById("lessonTitle");
+    const zhLine = document.getElementById("zhLine");
+    const enLine = document.getElementById("enLine");
+    const slotsEl = document.getElementById("slots");
+    const zhBank = document.getElementById("zhBank");
+    const enBank = document.getElementById("enBank");
+    const statusEl = document.getElementById("status");
+    const resetCardsBtn = document.getElementById("resetCards");
+    const startBtn = document.getElementById("startGame");
+    const canvas = document.getElementById("canvas");
+    const arena = document.getElementById("arena");
+    const ctx = canvas.getContext("2d");
+    const timeEl = document.getElementById("timeLeft");
+    const scoreEl = document.getElementById("score");
+    const gameStateEl = document.getElementById("gameState");
+    const overlay = document.getElementById("overlay");
+    const overlayTitle = document.getElementById("overlayTitle");
+    const overlayText = document.getElementById("overlayText");
+
+    let current = levels[0];
+    let selectedCard = null;
+    let dragCard = null;
+    let running = false;
+    let timeLeft = 60;
+    let score = 0;
+    let timerId = null;
+    let lastTime = 0;
+    let state = null;
+    const keys = { up: false, down: false, left: false, right: false };
+
+    function shuffle(items) {
+      const out = [...items];
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [out[i], out[j]] = [out[j], out[i]];
+      }
+      return out;
+    }
+
+    function initMenu() {
+      levelList.innerHTML = "";
+      levels.forEach((level, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "level-btn";
+        btn.dataset.index = index;
+        btn.innerHTML = `<span class="level-no">${index + 1}</span><span><strong>${level.title}</strong><span>${level.pattern}</span></span>`;
+        btn.addEventListener("click", () => selectLevel(index));
+        levelList.appendChild(btn);
+      });
+    }
+
+    function selectLevel(index) {
+      current = levels[index];
+      stopGame("未开始", "先完成卡片", "把中文句子和英文句子一一配对，全部正确后再开始。");
+      document.querySelectorAll(".level-btn").forEach(btn => {
+        btn.classList.toggle("is-active", Number(btn.dataset.index) === index);
+      });
+      lessonTitle.textContent = `${index + 1}. ${current.title}`;
+      zhLine.textContent = current.lineZh;
+      enLine.textContent = current.lineEn;
+      zhLine.dataset.speak = current.lineZh;
+      zhLine.dataset.speakLang = "zh-CN";
+      zhLine.title = "点击发中文发音";
+      enLine.dataset.speak = current.lineEn;
+      enLine.dataset.speakLang = "en-US";
+      enLine.title = "点击发英文发音";
+      renderInsights();
+      renderCards();
+      resetMetrics();
+      draw();
+    }
+
+    function renderInsights() {
+      insightList.innerHTML = "";
+      insights.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "insight-card";
+        card.dataset.tone = item.tone;
+        card.classList.toggle("is-focus", current.insightKey === item.key);
+        card.innerHTML = `
+          <div class="insight-figure">
+            <div class="insight-person" aria-hidden="true"><span></span></div>
+            <span class="insight-tag" data-speak="${item.tag}" data-speak-lang="zh-CN">${item.tag}</span>
+          </div>
+          <div>
+            <div><span class="insight-word" data-speak="${item.word}" data-speak-lang="en-US">${item.word}</span></div>
+            <strong data-speak="${item.headline}" data-speak-lang="zh-CN">${item.headline}</strong>
+            <p data-speak="${item.detail}" data-speak-lang="zh-CN">${item.detail}</p>
+          </div>
+        `;
+        insightList.appendChild(card);
+      });
+    }
+
+    function renderCards() {
+      clearSelected();
+      slotsEl.style.setProperty("--slots", current.zh.length);
+      slotsEl.innerHTML = "";
+      zhBank.innerHTML = "";
+      enBank.innerHTML = "";
+      current.zh.forEach((_, index) => {
+        const slot = document.createElement("div");
+        slot.className = "slot";
+        slot.innerHTML = `
+          <div class="slot-label">第 ${index + 1} 格</div>
+          <div class="drop" data-accept="zh" data-index="${index}" aria-label="中文第 ${index + 1} 格"></div>
+          <div class="drop" data-accept="en" data-index="${index}" aria-label="英文第 ${index + 1} 格"></div>
+        `;
+        slotsEl.appendChild(slot);
+      });
+      shuffle(current.zh.map((text, index) => ({ text, index }))).forEach(item => zhBank.appendChild(makeCard(item.text, "zh", item.index)));
+      shuffle(current.en.map((text, index) => ({ text, index }))).forEach(item => enBank.appendChild(makeCard(item.text, "en", item.index)));
+      bindDrops();
+      updateStatus();
+    }
+
+    function makeCard(text, type, index) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = `word ${type}`;
+      card.draggable = true;
+      card.dataset.type = type;
+      card.dataset.index = index;
+      card.dataset.speak = text;
+      card.dataset.speakLang = type === "zh" ? "zh-CN" : "en-US";
+      card.title = type === "zh" ? "点击发中文发音" : "点击发英文发音";
+      card.textContent = text;
+      return card;
+    }
+
+    function bindDrops() {
+      document.querySelectorAll(".drop").forEach(drop => {
+        drop.addEventListener("dragover", event => {
+          if (!dragCard || dragCard.dataset.type !== drop.dataset.accept) return;
+          event.preventDefault();
+          drop.classList.add("is-over");
+        });
+        drop.addEventListener("dragleave", () => drop.classList.remove("is-over"));
+        drop.addEventListener("drop", event => {
+          event.preventDefault();
+          drop.classList.remove("is-over");
+          placeCard(dragCard, drop);
+        });
+      });
+    }
+
+    document.addEventListener("click", event => {
+      const card = event.target.closest(".word");
+      const drop = event.target.closest(".drop");
+      const speakTarget = event.target.closest("[data-speak]");
+      if (speakTarget) speakText(speakTarget.dataset.speak, speakTarget.dataset.speakLang);
+      if (card) {
+        if (selectedCard === card) {
+          clearSelected();
+          return;
+        }
+        clearSelected();
+        selectedCard = card;
+        card.classList.add("is-selected");
+        return;
+      }
+      if (drop && selectedCard) placeCard(selectedCard, drop);
+    });
+
+    function speakText(text, lang) {
+      if (!text || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = lang || (/[\u4e00-\u9fff]/.test(text) ? "zh-CN" : "en-US");
+      utterance.rate = utterance.lang.startsWith("zh") ? 0.92 : 0.88;
+      utterance.pitch = 1.06;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    document.addEventListener("dblclick", event => {
+      const card = event.target.closest(".word");
+      if (!card) return;
+      const drop = Array.from(document.querySelectorAll(`.drop[data-accept="${card.dataset.type}"]`)).find(item => !item.querySelector(".word"));
+      if (drop) placeCard(card, drop);
+    });
+
+    document.addEventListener("dragstart", event => {
+      const card = event.target.closest(".word");
+      if (!card) return;
+      dragCard = card;
+      event.dataTransfer.effectAllowed = "move";
+      event.dataTransfer.setData("text/plain", card.textContent.trim());
+    });
+
+    document.addEventListener("dragend", () => {
+      dragCard = null;
+      document.querySelectorAll(".drop").forEach(drop => drop.classList.remove("is-over"));
+    });
+
+    function clearSelected() {
+      if (selectedCard) selectedCard.classList.remove("is-selected");
+      selectedCard = null;
+    }
+
+    function placeCard(card, drop) {
+      if (!card || !drop || card.dataset.type !== drop.dataset.accept) return;
+      const old = drop.querySelector(".word");
+      if (old) (old.dataset.type === "zh" ? zhBank : enBank).appendChild(old);
+      drop.appendChild(card);
+      clearSelected();
+      updateStatus();
+    }
+
+    function updateStatus() {
+      const result = checkCards();
+      startBtn.disabled = !result.ok;
+      statusEl.textContent = result.message;
+      statusEl.classList.toggle("good", result.ok);
+      if (result.ok && !running) {
+        overlayTitle.textContent = "配对正确";
+        overlayText.textContent = current.help;
+      }
+    }
+
+    function checkCards() {
+      for (let i = 0; i < current.zh.length; i++) {
+        const zh = document.querySelector(`.drop[data-index="${i}"][data-accept="zh"] .word`);
+        const en = document.querySelector(`.drop[data-index="${i}"][data-accept="en"] .word`);
+        if (!zh || !en) return { ok: false, message: "还差卡片：每格都要上面中文、下面英文。" };
+        if (zh.textContent.trim() !== current.zh[i]) return { ok: false, message: `中文顺序还不对：第 ${i + 1} 格应该是“${current.zh[i]}”。` };
+        if (en.textContent.trim() !== current.en[i]) return { ok: false, message: `英文配对还不对：“${current.zh[i]}”下面应该是“${current.en[i]}”。` };
+      }
+      return { ok: true, message: `配对正确：${current.lineZh} / ${current.lineEn}` };
+    }
+
+    resetCardsBtn.addEventListener("click", () => {
+      stopGame("未开始", "先完成卡片", "把中文句子和英文句子一一配对，全部正确后再开始。");
+      renderCards();
+      resetMetrics();
+      draw();
+    });
+
+    startBtn.addEventListener("click", startGame);
+
+    function resetMetrics() {
+      timeLeft = 60;
+      score = 0;
+      timeEl.textContent = timeLeft;
+      scoreEl.textContent = score;
+      gameStateEl.textContent = "未开始";
+    }
+
+    function startGame() {
+      if (startBtn.disabled) return;
+      resetMetrics();
+      state = createState();
+      running = true;
+      gameStateEl.textContent = "进行中";
+      overlay.hidden = true;
+      lastTime = performance.now();
+      clearInterval(timerId);
+      timerId = setInterval(() => {
+        if (!running) return;
+        timeLeft -= 1;
+        timeEl.textContent = timeLeft;
+        if (timeLeft <= 0) finish(false, "时间到", `这一关得分 ${score}。可以再试一次。`);
+      }, 1000);
+      requestAnimationFrame(loop);
+    }
+
+    function createState() {
+      const b = bounds();
+      const base = {
+        mode: current.mode,
+        player: { x: 72, y: b.h / 2, speed: 260 },
+        target: { x: b.w - 88, y: b.h / 2 },
+        items: [],
+        obstacles: [],
+        cat: { x: b.w - 170, y: b.h / 2 + 10, dir: -1, t: 0 },
+        message: current.help,
+        found: false
+      };
+      if (current.mode === "reach") base.obstacles = makeObstacles(4);
+      if (current.mode === "choose") base.target = { x: b.w - 135, y: 98, label: "I will!" };
+      if (current.mode === "rings" || current.mode === "fly") base.items = makeItems(current.goal, current.mode === "fly" ? "圆环" : "羽毛");
+      if (current.mode === "search") {
+        base.items = [
+          { x: b.w * .25, y: b.h * .62, label: "草丛", hidden: false },
+          { x: b.w * .5, y: b.h * .46, label: "石头", hidden: true },
+          { x: b.w * .74, y: b.h * .66, label: "树叶", hidden: false }
+        ];
+      }
+      if (current.mode === "avoid") {
+        base.target = { x: b.w - 72, y: 70, label: "安全树枝" };
+        base.cat = { x: b.w * .55, y: b.h * .58, dir: 1, t: 0 };
+      }
+      if (current.mode === "friend") {
+        base.items = makeItems(3, "爱心");
+        base.target = { x: b.w - 95, y: b.h / 2 + 40, label: "小虫" };
+      }
+      return base;
+    }
+
+    function makeItems(count, label) {
+      return Array.from({ length: count }, (_, index) => ({ ...randomPos(65), label, done: false, index }));
+    }
+
+    function makeObstacles(count) {
+      return Array.from({ length: count }, (_, index) => ({ ...randomPos(72), label: index % 2 ? "草" : "石头" }));
+    }
+
+    function loop(now) {
+      if (!running) {
+        draw();
+        return;
+      }
+      const dt = Math.min((now - lastTime) / 1000, .04);
+      lastTime = now;
+      update(dt);
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    function update(dt) {
+      if (!state) return;
+      movePlayer(dt);
+      if (state.mode === "stealth" || state.mode === "avoid") updateCat(dt);
+
+      if (state.mode === "reach" || state.mode === "choose") {
+        state.obstacles.forEach(obj => {
+          if (hit(state.player, obj, 44)) {
+            state.player.x = 72;
+            state.player.y = bounds().h / 2;
+            state.message = "碰到障碍了，回到起点再试。";
+          }
+        });
+        if (hit(state.player, state.target, 54)) completeOnce("观察完成", current.mode === "reach" ? "小红发现：小虫看起来不像坏人。" : "小红回答：I will!");
+      }
+
+      if (state.mode === "rings" || state.mode === "fly") {
+        state.items.forEach(item => {
+          if (!item.done && hit(state.player, item, 42)) {
+            item.done = true;
+            addScore(1);
+          }
+        });
+        if (score >= current.goal) finish(true, "通关", `你完成了：${current.lineEn}`);
+      }
+
+      if (state.mode === "stealth") {
+        if (inCatSight()) {
+          state.player.x = 70;
+          state.player.y = bounds().h / 2;
+          state.message = "猫看见你了，退回安全处。";
+        }
+        if (hit(state.player, state.target, 54)) completeOnce("发现真相", "小虫不是食物，它只是猫身边被误会的小伙伴。");
+      }
+
+      if (state.mode === "search") {
+        state.items.forEach(item => {
+          if (hit(state.player, item, 54)) {
+            if (item.hidden) completeOnce("找到小蓝", "小蓝说：I can fly, but I am a little scared.");
+            else state.message = `这里只是${item.label}，继续找小蓝。`;
+          }
+        });
+      }
+
+      if (state.mode === "avoid") {
+        if (hit(state.player, state.cat, 76) || inDangerZone()) {
+          state.player.x = 70;
+          state.player.y = bounds().h - 85;
+          state.message = "太靠近猫了，回到起点。";
+        }
+        if (hit(state.player, state.target, 56)) completeOnce("安全到达", "Don't go near the cat.");
+      }
+
+      if (state.mode === "friend") {
+        state.items.forEach(item => {
+          if (!item.done && hit(state.player, item, 42)) {
+            item.done = true;
+            addScore(1);
+            state.message = `收集到爱心 ${score}/3，再送给小虫。`;
+          }
+        });
+        if (score >= 3 && hit(state.player, state.target, 56)) {
+          addScore(1);
+          finish(true, "我们是朋友", "小红、小蓝和小虫成为了朋友。We are friends.");
+        }
+      }
+    }
+
+    function movePlayer(dt) {
+      const b = bounds();
+      let dx = 0;
+      let dy = 0;
+      if (keys.left) dx -= 1;
+      if (keys.right) dx += 1;
+      if (keys.up) dy -= 1;
+      if (keys.down) dy += 1;
+      if (dx && dy) {
+        dx *= Math.SQRT1_2;
+        dy *= Math.SQRT1_2;
+      }
+      state.player.x = clamp(state.player.x + dx * state.player.speed * dt, 32, b.w - 32);
+      state.player.y = clamp(state.player.y + dy * state.player.speed * dt, 32, b.h - 32);
+    }
+
+    function updateCat(dt) {
+      const b = bounds();
+      state.cat.t += dt;
+      state.cat.y += Math.sin(state.cat.t * 2) * 0.9;
+      state.cat.x += state.cat.dir * 80 * dt;
+      if (state.cat.x < b.w * .42 || state.cat.x > b.w * .78) state.cat.dir *= -1;
+    }
+
+    function inCatSight() {
+      const p = state.player;
+      const c = state.cat;
+      return p.x > c.x - 210 && p.x < c.x + 32 && Math.abs(p.y - c.y) < 72;
+    }
+
+    function inDangerZone() {
+      const b = bounds();
+      return state.player.x > b.w * .42 && state.player.x < b.w * .72 && state.player.y > b.h * .38 && state.player.y < b.h * .78;
+    }
+
+    function completeOnce(title, text) {
+      addScore(1);
+      finish(true, title, text);
+    }
+
+    function addScore(value) {
+      score += value;
+      scoreEl.textContent = score;
+    }
+
+    function finish(success, title, text) {
+      running = false;
+      clearInterval(timerId);
+      gameStateEl.textContent = success ? "完成" : "结束";
+      overlay.hidden = false;
+      overlayTitle.textContent = title;
+      overlayText.textContent = text;
+    }
+
+    function stopGame(status, title, text) {
+      running = false;
+      clearInterval(timerId);
+      gameStateEl.textContent = status;
+      overlay.hidden = false;
+      overlayTitle.textContent = title;
+      overlayText.textContent = text;
+      keys.up = keys.down = keys.left = keys.right = false;
+    }
+
+    function bounds() {
+      return { w: canvas.clientWidth || 900, h: canvas.clientHeight || 500 };
+    }
+
+    function randomPos(pad) {
+      const b = bounds();
+      return {
+        x: pad + Math.random() * Math.max(20, b.w - pad * 2),
+        y: pad + Math.random() * Math.max(20, b.h - pad * 2)
+      };
+    }
+
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+    function hit(a, b, distance) {
+      return Math.hypot(a.x - b.x, a.y - b.y) < distance;
+    }
+
+    function resetMetrics() {
+      timeLeft = 60;
+      score = 0;
+      timeEl.textContent = timeLeft;
+      scoreEl.textContent = score;
+      gameStateEl.textContent = "未开始";
+      state = createState();
+    }
+
+    function resizeCanvas() {
+      const rect = arena.getBoundingClientRect();
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.round(rect.width * ratio);
+      canvas.height = Math.round(rect.height * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      draw();
+    }
+
+    function draw() {
+      const b = bounds();
+      ctx.clearRect(0, 0, b.w, b.h);
+      drawPaper(b);
+      if (!state) return;
+      drawSceneGround(b);
+      if (state.mode === "stealth") drawCatSight();
+      if (state.mode === "avoid") drawDangerZone();
+      drawTargetAndItems();
+      if (state.mode === "stealth" || state.mode === "avoid") drawCat(state.cat.x, state.cat.y);
+      drawBird(state.player.x, state.player.y, current.actor === "小蓝" ? "#2368d8" : "#e22b22", current.actor);
+      drawGameText(state.message);
+    }
+
+    function drawPaper(b) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(0,0,0,.06)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < b.w; x += 30) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, b.h);
+        ctx.stroke();
+      }
+      for (let y = 0; y < b.h; y += 30) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(b.w, y);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawSceneGround(b) {
+      ctx.save();
+      ctx.strokeStyle = "#111";
+      ctx.lineWidth = 3;
+      ctx.setLineDash([10, 12]);
+      ctx.beginPath();
+      ctx.moveTo(18, b.h - 38);
+      ctx.bezierCurveTo(b.w * .25, b.h - 55, b.w * .55, b.h - 24, b.w - 18, b.h - 42);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    function drawTargetAndItems() {
+      if (["reach", "choose", "stealth", "avoid", "friend"].includes(state.mode)) {
+        if (state.mode === "choose") drawBubble(state.target.x, state.target.y, "I will!");
+        else if (state.mode === "avoid") drawBranch(state.target.x, state.target.y);
+        else drawWorm(state.target.x, state.target.y, current.target);
+      }
+      if (state.mode === "search") {
+        state.items.forEach(item => drawHideSpot(item.x, item.y, item.label));
+      }
+      state.obstacles.forEach(obj => drawObstacle(obj.x, obj.y, obj.label));
+      state.items.forEach(item => {
+        if (item.done || state.mode === "search") return;
+        if (item.label === "爱心") drawHeart(item.x, item.y);
+        else if (item.label === "圆环") drawRing(item.x, item.y);
+        else drawFeather(item.x, item.y);
+      });
+    }
+
+    function drawBird(x, y, color, label) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.strokeStyle = "#111";
+      ctx.fillStyle = "#fff";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 28, 34, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-12, -32);
+      ctx.quadraticCurveTo(-28, -48, -4, -39);
+      ctx.quadraticCurveTo(4, -56, 13, -34);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-18, 6);
+      ctx.quadraticCurveTo(-50, -6, -35, -34);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(22, -4);
+      ctx.lineTo(46, 6);
+      ctx.lineTo(22, 16);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#111";
+      ctx.beginPath();
+      ctx.arc(9, -10, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#111";
+      ctx.beginPath();
+      ctx.moveTo(-10, 33);
+      ctx.lineTo(-16, 50);
+      ctx.moveTo(10, 33);
+      ctx.lineTo(16, 50);
+      ctx.stroke();
+      ctx.fillStyle = color;
+      ctx.font = "900 16px Comic Sans MS, Microsoft YaHei, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(label, 0, 66);
+      ctx.restore();
+    }
+
+    function drawWorm(x, y, label) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.strokeStyle = "#111";
+      ctx.fillStyle = "#fff";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.bezierCurveTo(-30, 18, -18, -20, 1, -4);
+      ctx.bezierCurveTo(15, -25, 39, 0, 32, 24);
+      ctx.stroke();
+      ctx.fillStyle = "#111";
+      ctx.beginPath();
+      ctx.arc(-2, -6, 3, 0, Math.PI * 2);
+      ctx.arc(11, -7, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#f06b13";
+      ctx.font = "900 16px Comic Sans MS, Microsoft YaHei, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(label, 0, 52);
+      ctx.restore();
+    }
+
+    function drawCat(x, y) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.strokeStyle = "#111";
+      ctx.fillStyle = "#fff";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 45, 42, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-32, -30);
+      ctx.lineTo(-50, -62);
+      ctx.lineTo(-12, -42);
+      ctx.moveTo(32, -30);
+      ctx.lineTo(50, -62);
+      ctx.lineTo(12, -42);
+      ctx.stroke();
+      ctx.fillStyle = "#111";
+      ctx.beginPath();
+      ctx.arc(-15, -5, 5, 0, Math.PI * 2);
+      ctx.arc(15, -5, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-5, 12);
+      ctx.quadraticCurveTo(0, 17, 7, 12);
+      ctx.stroke();
+      ctx.fillStyle = "#111";
+      ctx.font = "900 16px Comic Sans MS, Microsoft YaHei, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Cat", 0, 68);
+      ctx.restore();
+    }
+
+    function drawCatSight() {
+      ctx.save();
+      ctx.fillStyle = "rgba(226,43,34,.14)";
+      ctx.strokeStyle = "#e22b22";
+      ctx.setLineDash([8, 9]);
+      ctx.beginPath();
+      ctx.moveTo(state.cat.x - 10, state.cat.y - 35);
+      ctx.lineTo(state.cat.x - 225, state.cat.y - 85);
+      ctx.lineTo(state.cat.x - 225, state.cat.y + 85);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    function drawDangerZone() {
+      const b = bounds();
+      ctx.save();
+      ctx.fillStyle = "rgba(226,43,34,.12)";
+      ctx.strokeStyle = "#e22b22";
+      ctx.setLineDash([8, 8]);
+      ctx.strokeRect(b.w * .42, b.h * .38, b.w * .3, b.h * .4);
+      ctx.fillRect(b.w * .42, b.h * .38, b.w * .3, b.h * .4);
+      ctx.setLineDash([]);
+      label(b.w * .57, b.h * .35, "Don't go near!", 18, "#e22b22");
+      ctx.restore();
+    }
+
+    function drawBubble(x, y, text) {
+      ctx.save();
+      ctx.fillStyle = "#fff";
+      ctx.strokeStyle = "#111";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(x, y, 76, 42, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      label(x, y, text, 23, "#111");
+      ctx.restore();
+    }
+
+    function drawRing(x, y) {
+      ctx.save();
+      ctx.strokeStyle = "#2368d8";
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.ellipse(x, y, 25, 34, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawFeather(x, y) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.strokeStyle = "#f06b13";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(-18, 22);
+      ctx.quadraticCurveTo(8, -36, 26, -12);
+      ctx.quadraticCurveTo(18, 14, -18, 22);
+      ctx.moveTo(-12, 16);
+      ctx.lineTo(22, -12);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawHeart(x, y) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = "#fff";
+      ctx.strokeStyle = "#e22b22";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(0, 24);
+      ctx.bezierCurveTo(-35, 0, -24, -28, 0, -12);
+      ctx.bezierCurveTo(24, -28, 35, 0, 0, 24);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawHideSpot(x, y, labelText) {
+      ctx.save();
+      ctx.strokeStyle = "#111";
+      ctx.fillStyle = "#fff";
+      ctx.lineWidth = 3;
+      if (labelText === "石头") {
+        ctx.beginPath();
+        ctx.ellipse(x, y, 48, 28, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        for (let i = -2; i <= 2; i++) {
+          ctx.beginPath();
+          ctx.moveTo(x + i * 16, y + 30);
+          ctx.quadraticCurveTo(x + i * 15, y - 34, x + i * 28, y + 8);
+          ctx.stroke();
+        }
+      }
+      label(x, y + 50, labelText, 15, "#2368d8");
+      ctx.restore();
+    }
+
+    function drawObstacle(x, y, text) {
+      ctx.save();
+      ctx.strokeStyle = "#111";
+      ctx.fillStyle = "#fff";
+      ctx.lineWidth = 3;
+      if (text === "石头") {
+        ctx.beginPath();
+        ctx.ellipse(x, y, 36, 24, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      } else {
+        for (let i = -1; i <= 1; i++) {
+          ctx.beginPath();
+          ctx.moveTo(x + i * 12, y + 26);
+          ctx.quadraticCurveTo(x + i * 10, y - 25, x + i * 22, y + 4);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawBranch(x, y) {
+      ctx.save();
+      ctx.strokeStyle = "#111";
+      ctx.lineWidth = 6;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(x - 70, y);
+      ctx.lineTo(x + 58, y - 10);
+      ctx.moveTo(x - 12, y - 5);
+      ctx.lineTo(x + 22, y - 44);
+      ctx.stroke();
+      label(x, y + 34, "safe branch", 16, "#31895b");
+      ctx.restore();
+    }
+
+    function drawGameText(text) {
+      const b = bounds();
+      ctx.save();
+      ctx.fillStyle = "rgba(255,253,248,.92)";
+      ctx.strokeStyle = "#111";
+      ctx.lineWidth = 2;
+      roundRect(16, b.h - 48, Math.min(b.w - 32, 620), 35, 8);
+      ctx.fill();
+      ctx.stroke();
+      label(Math.min(326, b.w / 2), b.h - 30, text, 15, "#111");
+      ctx.restore();
+    }
+
+    function label(x, y, text, size, color) {
+      ctx.save();
+      ctx.fillStyle = color;
+      ctx.font = `900 ${size}px Comic Sans MS, Microsoft YaHei, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, x, y);
+      ctx.restore();
+    }
+
+    function roundRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    window.addEventListener("keydown", event => {
+      const map = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
+      if (!map[event.key]) return;
+      event.preventDefault();
+      keys[map[event.key]] = true;
+    });
+
+    window.addEventListener("keyup", event => {
+      const map = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
+      if (!map[event.key]) return;
+      event.preventDefault();
+      keys[map[event.key]] = false;
+    });
+
+    document.querySelectorAll(".touch-pad button").forEach(button => {
+      const dir = button.dataset.dir;
+      const press = event => {
+        event.preventDefault();
+        keys[dir] = true;
+      };
+      const release = event => {
+        event.preventDefault();
+        keys[dir] = false;
+      };
+      button.addEventListener("pointerdown", press);
+      button.addEventListener("pointerup", release);
+      button.addEventListener("pointerleave", release);
+      button.addEventListener("pointercancel", release);
+    });
+
+    window.addEventListener("resize", resizeCanvas);
+    initMenu();
+    selectLevel(0);
+    resizeCanvas();
+  </script>
+</body>
+</html>
